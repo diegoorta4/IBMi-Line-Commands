@@ -6,6 +6,10 @@
   "publisher": "diegoorta",
   "icon": "images/icon.png",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/diegoorta4/IBMi-Line-Commands"
+  },
   "keywords": ["ibm i", "as400", "rpgle", "seu", "rdi", "line commands"],
   "engines": {
     "vscode": "^1.85.0"
