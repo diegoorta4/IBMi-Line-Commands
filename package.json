@@ -1,0 +1,85 @@
+{
+  "name": "ibmi-line-commands",
+  "displayName": "IBM i Line Commands",
+  "description": "SEU/RDi-style line command column (M, C, A, B, D, I, R, L, RP, MM, CC, DD, RR, LL, RPP) for IBM i source editing in VS Code.",
+  "version": "0.0.8",
+  "publisher": "diegoorta",
+  "icon": "images/icon.png",
+  "license": "MIT",
+  "keywords": ["ibm i", "as400", "rpgle", "seu", "rdi", "line commands"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "IBM i SEU Line Commands",
+      "properties": {
+        "ibmiSeu.hideRealCaret": {
+          "type": "boolean",
+          "default": true,
+          "description": "Oculta el cursor real mientras escribes en la columna de comandos (modifica temporalmente workbench.colorCustomizations)."
+        },
+        "ibmiSeu.rightMargin": {
+          "type": "integer",
+          "default": 100,
+          "minimum": 1,
+          "description": "Última columna hasta la que R/RR pueden desplazar el texto (longitud de datos del miembro: 100 para RCDLEN 112, 80 para RCDLEN 92). Como en SEU, el desplazamiento se para antes de perder texto."
+        }
+      }
+    },
+    "commands": [
+      { "command": "ibmi-seu-line-commands.toggle", "title": "IBM i SEU: Show / Hide Line Commands" },
+      { "command": "ibmi-seu-line-commands.toggleTyping", "title": "IBM i SEU: Toggle Column Typing Mode" },
+      { "command": "ibmi-seu-line-commands.enterCommand", "title": "IBM i SEU: Enter Line Command" },
+      { "command": "ibmi-seu-line-commands.clearCommands", "title": "IBM i SEU: Clear Line Commands" },
+      { "command": "ibmi-seu-line-commands.execute", "title": "IBM i SEU: Execute Line Commands" },
+      { "command": "ibmi-seu-line-commands.exitTyping", "title": "IBM i SEU: Exit Column Typing Mode" },
+      { "command": "ibmi-seu-line-commands.backspace", "title": "IBM i SEU: Column Backspace" },
+      { "command": "ibmi-seu-line-commands.deleteCell", "title": "IBM i SEU: Column Clear Cell" }
+    ],
+    "keybindings": [
+      { "command": "ibmi-seu-line-commands.toggle", "key": "alt+shift+e" },
+      { "command": "ibmi-seu-line-commands.toggleTyping", "key": "f4", "when": "editorTextFocus && ibmiSeu.enabled" },
+      { "command": "ibmi-seu-line-commands.enterCommand", "key": "alt+shift+c", "when": "editorTextFocus && ibmiSeu.enabled" },
+      { "command": "ibmi-seu-line-commands.execute", "key": "alt+shift+enter", "when": "editorTextFocus && ibmiSeu.enabled" },
+      { "command": "ibmi-seu-line-commands.execute", "key": "enter", "when": "editorTextFocus && ibmiSeu.typing" },
+      { "command": "ibmi-seu-line-commands.exitTyping", "key": "escape", "when": "editorTextFocus && ibmiSeu.typing" },
+      { "command": "ibmi-seu-line-commands.backspace", "key": "backspace", "when": "editorTextFocus && ibmiSeu.typing" },
+      { "command": "ibmi-seu-line-commands.deleteCell", "key": "delete", "when": "editorTextFocus && ibmiSeu.typing" }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "esbuild": "^0.28.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
